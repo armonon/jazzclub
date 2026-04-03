@@ -1,65 +1,79 @@
-import Image from "next/image";
+
+import Section from '../components/ui/Section';
+import EventCard from '../components/ui/EventCard';
+import CreatorCard from '../components/ui/CreatorCard';
+import ProductCard from '../components/ui/ProductCard';
+import Button from '../components/ui/Button';
+
+const featuredEvents = [
+  { id: 1, title: 'Jazz Night at The Echo', date: '2026-04-10', location: 'Echo Park, LA', type: 'Live', description: 'A night of modern jazz with local legends.' },
+  { id: 2, title: 'Art & Jazz Fusion', date: '2026-04-15', location: 'Downtown LA', type: 'Exhibit', description: 'Where visual art meets improvisation.' },
+];
+const featuredCreators = [
+  { id: 1, name: 'Ava Blue', role: 'Vocalist', image: '/ava.jpg', bio: 'Soulful jazz singer blending classic and modern.' },
+  { id: 2, name: 'Miles Sketch', role: 'Visual Artist', image: '/miles.jpg', bio: 'Urban murals and jazz-inspired canvases.' },
+];
+const featuredProducts = [
+  { id: 1, name: 'Jazz Experience Tee', price: 38, image: '/tee.jpg', description: 'Premium cotton tee, LA jazz vibes.' },
+  { id: 2, name: 'Vinyl: LA Sessions', price: 28, image: '/vinyl.jpg', description: 'Limited edition vinyl from LA artists.' },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-br from-indigo-900 via-indigo-700 to-indigo-400 text-white py-24 px-4 text-center flex flex-col items-center justify-center">
+        <h1 className="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight drop-shadow-lg">The Jazz Experience</h1>
+        <p className="text-xl md:text-2xl max-w-2xl mx-auto mb-8 font-medium drop-shadow">A creative community for jazz, art, and culture in Los Angeles.</p>
+        <div className="flex flex-col md:flex-row gap-4 justify-center">
+          <Button as="a" href="/events">Explore Events</Button>
+          <Button as="a" href="/marketplace" className="bg-white text-indigo-700 hover:bg-indigo-100">Shop Marketplace</Button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Featured Events */}
+      <Section title="Featured Events" subtitle="Upcoming experiences you can’t miss.">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {featuredEvents.map(event => (
+            <EventCard key={event.id} event={event} />
+          ))}
         </div>
-      </main>
-    </div>
+        <div className="mt-6 text-center">
+          <Button as="a" href="/events">See All Events</Button>
+        </div>
+      </Section>
+
+      {/* Featured Creators */}
+      <Section title="Featured Creators" subtitle="Meet the artists and makers.">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {featuredCreators.map(creator => (
+            <CreatorCard key={creator.id} creator={creator} />
+          ))}
+        </div>
+        <div className="mt-6 text-center">
+          <Button as="a" href="/creators">View All Creators</Button>
+        </div>
+      </Section>
+
+      {/* Featured Products */}
+      <Section title="Marketplace Picks" subtitle="Curated goods from LA’s creative scene.">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {featuredProducts.map(product => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+        <div className="mt-6 text-center">
+          <Button as="a" href="/marketplace">Shop All Products</Button>
+        </div>
+      </Section>
+
+      {/* Call to Action */}
+      <Section title="Get Involved" subtitle="Submit your event, art, or product and join the movement.">
+        <div className="flex flex-col md:flex-row gap-4 justify-center">
+          <Button as="a" href="/submit">Submit Now</Button>
+          <Button as="a" href="/contact" className="bg-white text-indigo-700 hover:bg-indigo-100">Contact Us</Button>
+        </div>
+      </Section>
+    </>
   );
 }
